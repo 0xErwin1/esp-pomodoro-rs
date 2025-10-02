@@ -1,5 +1,9 @@
 [wokwi]
 version = 1
 gdbServerPort = 3333
-elf = "target/xtensa-esp32-none-elf/debug/pomodoro-rs"
-firmware = "target/xtensa-esp32-none-elf/debug/pomodoro-rs"
+elf = "target/xtensa-esp32-none-elf/release/pomodoro-rs"
+firmware = "target/xtensa-esp32-none-elf/release/pomodoro-rs"
+
+[[uart]]
+port = 0
+mode = "monitor"

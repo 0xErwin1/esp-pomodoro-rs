@@ -16,29 +16,39 @@ path = "./src/bin/main.rs"
 [dependencies]
 esp-bootloader-esp-idf = { version = "0.2.0", features = ["esp32"] }
 esp-hal                = { version = "=1.0.0-rc.0", features = ["esp32", "unstable"] }
+esp-hal-embassy        = { version = "=0.8.0", features = ["esp32"] }
 
 critical-section = "1.2.0"
 embedded-io = "0.6.1"
 esp-alloc = "0.8.0"
-esp-wifi = { version = "0.15.0", features = [
-  "builtin-scheduler",
-  "esp-alloc",
-  "esp32",
-  "smoltcp",
-  "wifi",
-] }
-smoltcp = { version = "0.12.0", default-features = false, features = [
-  "medium-ethernet",
-  "multicast",
-  "proto-dhcpv4",
-  "proto-dns",
-  "proto-ipv4",
-  "socket-dns",
-  "socket-icmp",
-  "socket-raw",
-  "socket-tcp",
-  "socket-udp",
-] }
+esp-println = { version = "0.15.0", features = ["esp32", "auto"] }
+
+# Embassy async runtime - matching esp-hal versions
+embassy-executor = { version = "0.7.0", features = ["task-arena-size-98304"] }
+embassy-time = { version = "0.4.0" }
+embassy-sync = { version = "0.6.1" }
+static_cell = { version = "2.1.0", features = ["nightly"] }
+
+# Optional: WiFi support (commented for POC)
+# esp-wifi = { version = "0.15.0", features = [
+#   "builtin-scheduler",
+#   "esp-alloc",
+#   "esp32",
+#   "smoltcp",
+#   "wifi",
+# ] }
+# smoltcp = { version = "0.12.0", default-features = false, features = [
+#   "medium-ethernet",
+#   "multicast",
+#   "proto-dhcpv4",
+#   "proto-dns",
+#   "proto-ipv4",
+#   "socket-dns",
+#   "socket-icmp",
+#   "socket-raw",
+#   "socket-tcp",
+#   "socket-udp",
+# ] }
 
 
 [profile.dev]
